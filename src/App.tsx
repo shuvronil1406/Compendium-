@@ -1,35 +1,24 @@
-import { Terminal, Code2, Sparkles, FolderGit2 } from 'lucide-react'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { LandingPage } from './pages/LandingPage'
+import { StorytellerPage } from './pages/StorytellerPage'
+import { TechiePage } from './pages/TechiePage'
 
 export default function App() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/60 border border-sky-800 text-sky-400 text-sm mb-6">
-        <Sparkles className="w-4 h-4" />
-        <span>Compendium Portfolio • Milestone 1</span>
-      </div>
+    <BrowserRouter>
+      <Routes>
+        {/* Landing Page: The Choreographed Animated Hero Gateway */}
+        <Route path="/" element={<LandingPage />} />
 
-      <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-4">
-        Welcome to <span className="text-sky-400">Compendium</span>
-      </h1>
+        {/* Dedicated Route: The Story-Teller (Photography & Videography) */}
+        <Route path="/storyteller" element={<StorytellerPage />} />
 
-      <p className="text-slate-400 max-w-lg mb-8 text-lg">
-        A personal developer portfolio built with React, Vite, TypeScript, and Tailwind CSS.
-      </p>
+        {/* Dedicated Route: The Techie (College Developer & Problem Solving) */}
+        <Route path="/techie" element={<TechiePage />} />
 
-      <div className="flex flex-wrap gap-4 justify-center">
-        <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
-          <Terminal className="w-4 h-4 text-sky-400" />
-          <code>Vite + React + TS</code>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
-          <Code2 className="w-4 h-4 text-sky-400" />
-          <code>Tailwind CSS</code>
-        </div>
-        <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
-          <FolderGit2 className="w-4 h-4 text-sky-400" />
-          <code>Git Workflow Ready</code>
-        </div>
-      </div>
-    </main>
+        {/* Fallback to Landing */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }

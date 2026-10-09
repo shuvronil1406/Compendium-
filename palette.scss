@@ -1,0 +1,62 @@
+/* Vivid Nightfall - https://coolors.co/10002b-240046-3c096c-5a189a-7b2cbf-9d4edd-c77dff-e0aaff */
+
+/* CSS HEX */
+--dark-amethyst: #10002bff;
+--dark-amethyst-2: #240046ff;
+--indigo-ink: #3c096cff;
+--indigo-velvet: #5a189aff;
+--royal-violet: #7b2cbfff;
+--lavender-purple: #9d4eddff;
+--mauve-magic: #c77dffff;
+--mauve: #e0aaffff;
+
+/* CSS HSL */
+--dark-amethyst: hsla(262, 100%, 8%, 1);
+--dark-amethyst-2: hsla(271, 100%, 14%, 1);
+--indigo-ink: hsla(271, 85%, 23%, 1);
+--indigo-velvet: hsla(270, 73%, 35%, 1);
+--royal-violet: hsla(272, 63%, 46%, 1);
+--lavender-purple: hsla(273, 68%, 59%, 1);
+--mauve-magic: hsla(274, 100%, 75%, 1);
+--mauve: hsla(278, 100%, 83%, 1);
+
+/* SCSS HEX */
+$dark-amethyst: #10002bff;
+$dark-amethyst-2: #240046ff;
+$indigo-ink: #3c096cff;
+$indigo-velvet: #5a189aff;
+$royal-violet: #7b2cbfff;
+$lavender-purple: #9d4eddff;
+$mauve-magic: #c77dffff;
+$mauve: #e0aaffff;
+
+/* SCSS HSL */
+$dark-amethyst: hsla(262, 100%, 8%, 1);
+$dark-amethyst-2: hsla(271, 100%, 14%, 1);
+$indigo-ink: hsla(271, 85%, 23%, 1);
+$indigo-velvet: hsla(270, 73%, 35%, 1);
+$royal-violet: hsla(272, 63%, 46%, 1);
+$lavender-purple: hsla(273, 68%, 59%, 1);
+$mauve-magic: hsla(274, 100%, 75%, 1);
+$mauve: hsla(278, 100%, 83%, 1);
+
+/* SCSS RGB */
+$dark-amethyst: rgba(16, 0, 43, 1);
+$dark-amethyst-2: rgba(36, 0, 70, 1);
+$indigo-ink: rgba(60, 9, 108, 1);
+$indigo-velvet: rgba(90, 24, 154, 1);
+$royal-violet: rgba(123, 44, 191, 1);
+$lavender-purple: rgba(157, 78, 221, 1);
+$mauve-magic: rgba(199, 125, 255, 1);
+$mauve: rgba(224, 170, 255, 1);
+
+/* SCSS Gradient */
+$gradient-top: linear-gradient(0deg, #10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
+$gradient-right: linear-gradient(90deg, #10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
+$gradient-bottom: linear-gradient(180deg, #10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
+$gradient-left: linear-gradient(270deg, #10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
+$gradient-top-right: linear-gradient(45deg, #10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
+$gradient-bottom-right: linear-gradient(135deg, #10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
+$gradient-top-left: linear-gradient(225deg, #10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
+$gradient-bottom-left: linear-gradient(315deg, #10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
+$gradient-radial: radial-gradient(#10002bff, #240046ff, #3c096cff, #5a189aff, #7b2cbfff, #9d4eddff, #c77dffff, #e0aaffff);
