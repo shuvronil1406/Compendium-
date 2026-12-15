@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { BootSequence } from "@/components/intro/BootSequence";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { CustomCursor } from "@/components/motion/CustomCursor";
@@ -116,16 +115,12 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <noscript>
-          <style>{".boot{display:none!important}"}</style>
-        </noscript>
         <AppProviders>
           <SmoothScroll />
           <div aria-hidden="true" className="tabletop-paper" />
           <div aria-hidden="true" className="tabletop-plastic" />
           <TopographyBackground />
           <CustomCursor />
-          <BootSequence />
           <Header />
           <main id="main">{children}</main>
           <Footer />

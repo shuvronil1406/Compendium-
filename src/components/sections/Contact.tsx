@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, RevealWords } from "@/components/motion/Reveal";
 import { HandUnderline } from "@/components/ui/HandMark";
 import { profile } from "@/data/profile";
 import { social } from "@/data/social";
@@ -21,12 +21,15 @@ export function Contact() {
         <div className="grid grid-cols-12 gap-x-4 gap-y-12 md:gap-x-6">
           <div className="col-span-12 md:col-span-8">
             <Reveal>
-              <h2
+              <RevealWords
                 id="contact-title"
+                as="h2"
+                segments={[
+                  { text: "Say" },
+                  { text: "hello.", italic: true, className: "text-signal" },
+                ]}
                 className="max-w-[8ch] font-display text-[clamp(2.6rem,7vw,5.8rem)] leading-[0.92] tracking-[-0.04em]"
-              >
-                Say <em className="text-signal">hello.</em>
-              </h2>
+              />
               <HandUnderline className="mt-1 max-w-[13rem]" />
               <p className="mt-6 max-w-[46ch] text-[1rem] leading-relaxed text-muted">
                 {profile.contactNote}

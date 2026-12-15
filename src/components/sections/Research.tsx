@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, RevealWords } from "@/components/motion/Reveal";
 import { GuardrailStepper } from "@/components/sections/GuardrailStepper";
 import { research } from "@/data/research";
 
@@ -43,12 +43,16 @@ export function Research() {
             <div className="col-span-12 md:col-span-9">
               <Reveal>
                 <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-ink/20 pb-3">
-                  <h2
+                  <RevealWords
                     id="research-title"
+                    as="h2"
+                    segments={[
+                      { text: "Testing" },
+                      { text: "guardrails", italic: true, className: "text-signal" },
+                      { text: "on agent runs." },
+                    ]}
                     className="max-w-[24ch] font-display text-[clamp(2rem,4.2vw,3.6rem)] leading-[0.98] tracking-[-0.03em] text-ink"
-                  >
-                    Testing <em>guardrails</em> on agent runs.
-                  </h2>
+                  />
                   <span className="mono text-[0.6875rem] text-muted">
                     {entry.status} · 32 tasks
                   </span>
