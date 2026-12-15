@@ -3,41 +3,46 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import heightmap from "@/data/nerHeightmap.json";
 import type { WebGLTier } from "@/lib/webglCapability";
 
-/** Deterministic 2D hash & smooth value noise for procedural North-East ridges. */
-function hash2(ix: number, iz: number): number {
-  const n = Math.sin(ix * 127.1 + iz * 311.7) * 43758.5453123;
-  return n - Math.floor(n);
+const HM_W = heightmap.width;
+const HM_H = heightmap.height;
+const HM = heightmap.data as number[];
+const BOUNDS = heightmap.bounds;
+
+/** Bilinear sample of the committed NER heightmap (0 = north-west). */
+function sampleHeightmap(u: number, v: number): number {
+  const x = Math.max(0, Math.min(1, u)) * (HM_W - 1);
+  const y = Math.max(0, Math.min(1, v)) * (HM_H - 1);
+  const x0 = Math.floor(x);
+  const y0 = Math.floor(y);
+  const x1 = Math.min(HM_W - 1, x0 + 1);
+  const y1 = Math.min(HM_H - 1, y0 + 1);
+  const fx = x - x0;
+  const fy = y - y0;
+  const a = HM[y0 * HM_W + x0];
+  const b = HM[y0 * HM_W + x1];
+  const c = HM[y1 * HM_W + x0];
+  const d = HM[y1 * HM_W + x1];
+  return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
 }
 
-function noise2(x: number, z: number): number {
-  const ix = Math.floor(x);
-  const iz = Math.floor(z);
-  const fx = x - ix;
-  const fz = z - iz;
-  const ux = fx * fx * (3 - 2 * fx);
-  const uz = fz * fz * (3 - 2 * fz);
-
-  const a = hash2(ix, iz);
-  const b = hash2(ix + 1, iz);
-  const c = hash2(ix, iz + 1);
-  const d = hash2(ix + 1, iz + 1);
-
-  return a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz;
-}
+const PLANE_W = 6.8;
+const PLANE_D = 5.4;
 
 function terrainHeight(x: number, z: number): number {
-  let h = 0;
-  h += noise2(x * 0.55 + 2.4, z * 0.55 + 1.3) * 1.18;
-  h += noise2(x * 1.25 - 1.1, z * 1.25 + 3.7) * 0.46;
-  h += noise2(x * 2.6 + 4.2, z * 2.6 - 0.8) * 0.16;
-
-  // Carve a diagonal river valley & steep flanking ridges.
-  const valley = Math.abs(x * 0.62 + z * 0.45 - 0.2);
-  const ridgeLift = Math.min(1.15, valley * 0.55);
-  return h * 0.85 + ridgeLift - 0.72;
+  const u = x / PLANE_W + 0.5;
+  const v = z / PLANE_D + 0.5;
+  return (sampleHeightmap(u, v) - 0.38) * 2.6;
 }
+
+function project(lat: number, lon: number): { x: number; z: number } {
+  const u = (lon - BOUNDS.west) / (BOUNDS.east - BOUNDS.west);
+  const v = (BOUNDS.north - lat) / (BOUNDS.north - BOUNDS.south);
+  return { x: (u - 0.5) * PLANE_W, z: (v - 0.5) * PLANE_D };
+}
+
 
 const terrainVertexShader = /* glsl */ `
   attribute float aSlope;
@@ -156,6 +161,14 @@ type SceneColors = {
   ink: string;
 };
 
+export type TerrainPin = {
+  id: string;
+  name: string;
+  lat: number;
+  lon: number;
+  risk: number;
+};
+
 function createTerrainGeometry(segments: number) {
   const width = 6.8;
   const depth = 5.4;
@@ -206,19 +219,25 @@ function createRainGeometry(count: number) {
 function NorthEastTerrain({
   tier,
   colors,
+  rainfall,
+  pins,
+  selectedId,
+  onSelect,
 }: {
   tier: Exclude<WebGLTier, "off">;
   colors: SceneColors;
+  rainfall: number;
+  pins: TerrainPin[];
+  selectedId: string | null;
+  onSelect: (id: string) => void;
 }) {
   const { gl } = useThree();
   const terrainMatRef = useRef<THREE.ShaderMaterial>(null);
   const rainMatRef = useRef<THREE.ShaderMaterial>(null);
   const pointerTarget = useRef(new THREE.Vector2(0.15, 0.1));
   const pointerLive = useRef(new THREE.Vector2(0.15, 0.1));
-  const scrollTarget = useRef(0);
-  const scrollLive = useRef(0);
 
-  const segments = tier === "high" ? 56 : 40;
+  const segments = tier === "high" ? 72 : 52;
   const rainCount = tier === "high" ? 900 : 520;
 
   const terrainGeo = useMemo(() => createTerrainGeometry(segments), [segments]);
@@ -232,9 +251,9 @@ function NorthEastTerrain({
       uSignal: { value: new THREE.Color(colors.signal) },
       uInk: { value: new THREE.Color(colors.ink) },
       uPointer: { value: new THREE.Vector2(0.15, 0.1) },
-      uRainAccum: { value: 0.22 },
+      uRainAccum: { value: rainfall / 100 },
     }),
-    [colors],
+    [colors, rainfall],
   );
 
   const rainUniforms = useMemo(
@@ -244,9 +263,9 @@ function NorthEastTerrain({
       uWind: { value: new THREE.Vector2(0.15, 0.08) },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.75) },
       uRainColor: { value: new THREE.Color(colors.moss) },
-      uOpacity: { value: 0.5 },
+      uOpacity: { value: 0.15 + (rainfall / 100) * 0.7 },
     }),
-    [colors.moss],
+    [colors.moss, rainfall],
   );
 
   useEffect(() => {
@@ -256,20 +275,10 @@ function NorthEastTerrain({
       pointerTarget.current.set(nx, ny);
     };
 
-    const onScroll = () => {
-      scrollTarget.current = Math.min(
-        1,
-        Math.max(0, window.scrollY / Math.max(window.innerHeight * 0.9, 1)),
-      );
-    };
-
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("scroll", onScroll);
     };
   }, [gl]);
 
@@ -291,31 +300,24 @@ function NorthEastTerrain({
 
   useFrame((state) => {
     pointerLive.current.lerp(pointerTarget.current, 0.06);
-    scrollLive.current += (scrollTarget.current - scrollLive.current) * 0.07;
 
-    // Gentle camera drift on scroll + slight cursor parallax
-    state.camera.position.set(
-      pointerLive.current.x * 0.35 + scrollLive.current * 0.45,
-      3.1 - scrollLive.current * 0.55,
-      4.65 - scrollLive.current * 0.65,
-    );
+    state.camera.position.set(pointerLive.current.x * 0.3, 3.1, 4.65);
     state.camera.lookAt(0, 0.05, 0);
 
     if (terrainMatRef.current) {
       terrainMatRef.current.uniforms.uPointer.value.copy(pointerLive.current);
-      terrainMatRef.current.uniforms.uRainAccum.value =
-        0.22 + scrollLive.current * 0.72;
+      terrainMatRef.current.uniforms.uRainAccum.value = rainfall / 100;
     }
 
     if (rainMatRef.current) {
       rainMatRef.current.uniforms.uTime.value = state.clock.elapsedTime;
-      rainMatRef.current.uniforms.uSpeed.value = 0.2 + scrollLive.current * 0.8;
+      rainMatRef.current.uniforms.uSpeed.value = 0.2 + (rainfall / 100) * 0.9;
       rainMatRef.current.uniforms.uWind.value.set(
         pointerLive.current.x * 0.75,
         pointerLive.current.y * 0.35,
       );
       rainMatRef.current.uniforms.uOpacity.value =
-        0.45 + scrollLive.current * 0.45;
+        0.15 + (rainfall / 100) * 0.7;
     }
   });
 
@@ -340,6 +342,49 @@ function NorthEastTerrain({
           depthWrite={false}
         />
       </points>
+
+      {pins.map((pin) => {
+        const { x, z } = project(pin.lat, pin.lon);
+        const y = terrainHeight(x, z) + 0.05;
+        const selected = selectedId === pin.id;
+        const color = pin.risk >= 0.66 ? "#E8503A" : pin.risk >= 0.4 ? "#E9B23A" : "#5FB0A8";
+        return (
+          <group
+            key={pin.id}
+            position={[x, y, z]}
+            onClick={(event) => {
+              event.stopPropagation();
+              onSelect(pin.id);
+            }}
+            onPointerOver={() => {
+              document.body.style.cursor = "pointer";
+            }}
+            onPointerOut={() => {
+              document.body.style.cursor = "";
+            }}
+          >
+            <mesh position={[0, 0.05, 0]}>
+              <sphereGeometry args={[selected ? 0.075 : 0.05, 16, 16]} />
+              <meshBasicMaterial color={color} toneMapped={false} />
+            </mesh>
+            <mesh position={[0, 0.22, 0]}>
+              <cylinderGeometry args={[0.006, 0.006, 0.34, 6]} />
+              <meshBasicMaterial color={color} transparent opacity={0.6} />
+            </mesh>
+            {selected ? (
+              <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                <ringGeometry args={[0.1, 0.125, 32]} />
+                <meshBasicMaterial
+                  color={color}
+                  transparent
+                  opacity={0.75}
+                  side={THREE.DoubleSide}
+                />
+              </mesh>
+            ) : null}
+          </group>
+        );
+      })}
     </group>
   );
 }
@@ -348,10 +393,18 @@ export default function TerrainScene({
   tier,
   colors,
   paused,
+  rainfall,
+  pins,
+  selectedId,
+  onSelect,
 }: {
   tier: Exclude<WebGLTier, "off">;
   colors: SceneColors;
   paused: boolean;
+  rainfall: number;
+  pins: TerrainPin[];
+  selectedId: string | null;
+  onSelect: (id: string) => void;
 }) {
   return (
     <Canvas
@@ -369,7 +422,14 @@ export default function TerrainScene({
       }}
       style={{ position: "absolute", inset: 0 }}
     >
-      <NorthEastTerrain tier={tier} colors={colors} />
+      <NorthEastTerrain
+        tier={tier}
+        colors={colors}
+        rainfall={rainfall}
+        pins={pins}
+        selectedId={selectedId}
+        onSelect={onSelect}
+      />
     </Canvas>
   );
 }

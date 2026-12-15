@@ -1,6 +1,7 @@
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
+import { LandslideTerrain } from "@/components/sections/LandslideTerrain";
 import { Research } from "@/components/sections/Research";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Skills } from "@/components/sections/Skills";
@@ -11,6 +12,7 @@ export default function HomePage() {
     <>
       <Hero />
       <SelectedWork />
+      <LandslideTerrain />
       <UnscrollExplorer />
       <Research />
       <About />
