@@ -20,11 +20,27 @@ function monthLabel(date: string): string {
 export function ActivityHeatmap({
   days,
   label,
+  tone = "ink",
 }: {
   days: ActivityDay[];
   label: string;
+  tone?: "paper" | "ink";
 }) {
   const [active, setActive] = useState<ActivityDay | null>(null);
+  const palette =
+    tone === "paper"
+      ? {
+          heat: "#3F5B3A",
+          peak: "#A62F1C",
+          empty: "rgba(27, 29, 23, 0.14)",
+          meta: "#5E5E4C",
+        }
+      : {
+          heat: "#A9C89F",
+          peak: "#F0705C",
+          empty: "rgba(237, 230, 214, 0.14)",
+          meta: "var(--muted)",
+        };
 
   const weeks: (ActivityDay | null)[][] = [];
   let week: (ActivityDay | null)[] = [];
@@ -78,7 +94,7 @@ export function ActivityHeatmap({
               x={mark.x}
               y={8}
               className="fill-[var(--muted)]"
-              style={{ fontSize: 7, fontFamily: "var(--font-mono)" }}
+              style={{ fontSize: 7, fontFamily: "var(--font-mono)", fill: palette.meta }}
             >
               {mark.label}
             </text>
@@ -95,15 +111,20 @@ export function ActivityHeatmap({
                   width={CELL}
                   height={CELL}
                   rx={1.5}
-                  fill="var(--moss)"
-                  opacity={0.06}
+                  fill={palette.empty}
                 />
               );
             }
             const ratio = day.count / max;
-            const fill = ratio >= 0.66 ? "var(--signal)" : "var(--moss)";
+            const isPeak = ratio >= 0.66;
+            const fill =
+              day.count === 0
+                ? palette.empty
+                : isPeak
+                  ? palette.peak
+                  : palette.heat;
             const opacity =
-              day.count === 0 ? 0.13 : 0.32 + Math.min(0.68, ratio * 0.68);
+              day.count === 0 ? 1 : isPeak ? 1 : 0.52 + Math.min(0.48, ratio * 0.48);
             return (
               <rect
                 key={day.date}
@@ -126,7 +147,8 @@ export function ActivityHeatmap({
       </svg>
       <figcaption
         aria-live="polite"
-        className="mono mt-2 min-h-4 text-[0.625rem] text-muted"
+        className="mono mt-2 min-h-4 text-[0.625rem]"
+        style={{ color: palette.meta }}
       >
         {active
           ? `${active.date} · ${active.count} ${active.count === 1 ? "entry" : "entries"}`

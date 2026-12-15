@@ -56,7 +56,11 @@ export async function Activity() {
               </header>
 
               <div className="mt-5">
-                <ActivityHeatmap days={github.days} label="GitHub contributions" />
+                <ActivityHeatmap
+                  days={github.days}
+                  label="GitHub contributions"
+                  tone="paper"
+                />
               </div>
 
               <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-cream-ink/20 pt-3">
@@ -101,6 +105,7 @@ export async function Activity() {
                 <ActivityHeatmap
                   days={leetcode.days}
                   label="LeetCode submissions"
+                  tone="ink"
                 />
               </div>
 
