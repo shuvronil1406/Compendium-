@@ -75,7 +75,7 @@ function snapshotGithub(): GithubActivity {
   return {
     login: snapshot.github.login,
     total: snapshot.github.total,
-    days: snapshot.github.days as ActivityDay[],
+    days: fillYear(snapshot.github.days as ActivityDay[]),
     lastUpdated: snapshot.github.lastUpdated ?? null,
     source: "snapshot",
   };
@@ -88,7 +88,7 @@ function snapshotLeetcode(): LeetcodeActivity {
     solved: snapshot.leetcode.solved,
     streak: snapshot.leetcode.streak,
     activeDays: snapshot.leetcode.activeDays,
-    days: snapshot.leetcode.days as ActivityDay[],
+    days: fillYear(snapshot.leetcode.days as ActivityDay[]),
     lastUpdated: snapshot.leetcode.lastUpdated ?? null,
     source: "snapshot",
   };
@@ -125,7 +125,6 @@ async function fetchGithubActivity(): Promise<GithubActivity> {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ query: GITHUB_QUERY, variables: { login } }),
-      next: { revalidate: 3600 },
     });
     if (!response.ok) throw new Error(`GitHub ${response.status}`);
 
@@ -200,7 +199,6 @@ async function fetchLeetcodeActivity(): Promise<LeetcodeActivity> {
         query: LEETCODE_QUERY,
         variables: { username },
       }),
-      next: { revalidate: 21600 },
     });
     if (!response.ok) throw new Error(`LeetCode ${response.status}`);
 
@@ -250,16 +248,33 @@ async function fetchLeetcodeActivity(): Promise<LeetcodeActivity> {
   }
 }
 
-/** Cached for one hour. The GitHub token stays on the server. */
-export const getGithubActivity = unstable_cache(
-  fetchGithubActivity,
-  ["github-activity"],
-  { revalidate: 3600 },
-);
+/**
+ * Production uses the Next data cache. Development always re-fetches so a new
+ * .env value or snapshot is visible on the next reload instead of an hour later.
+ */
+const cacheInProduction = process.env.NODE_ENV === "production";
 
-/** Cached for six hours. */
-export const getLeetcodeActivity = unstable_cache(
-  fetchLeetcodeActivity,
-  ["leetcode-activity"],
-  { revalidate: 21600 },
-);
+/** Cached for one hour in production. The GitHub token stays on the server. */
+export const getGithubActivity = cacheInProduction
+  ? unstable_cache(
+      fetchGithubActivity,
+      [
+        "github-activity",
+        process.env.GITHUB_USERNAME ?? snapshot.github.login,
+        process.env.GITHUB_TOKEN ? "authenticated" : "anonymous",
+      ],
+      { revalidate: 3600 },
+    )
+  : fetchGithubActivity;
+
+/** Cached for six hours in production. */
+export const getLeetcodeActivity = cacheInProduction
+  ? unstable_cache(
+      fetchLeetcodeActivity,
+      [
+        "leetcode-activity",
+        process.env.LEETCODE_USERNAME ?? snapshot.leetcode.username,
+      ],
+      { revalidate: 21600 },
+    )
+  : fetchLeetcodeActivity;
