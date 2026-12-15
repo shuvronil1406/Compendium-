@@ -90,7 +90,7 @@ export async function Activity() {
           </Reveal>
 
           <Reveal delay={0.05}>
-            <article className="paper-cut-dark paper-shadow h-full rotate-[0.6deg] p-5 sm:p-6">
+            <article className="paper-cut-dark ink-panel paper-shadow h-full rotate-[0.6deg] p-5 sm:p-6">
               <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
                 <h3 className="font-display text-2xl text-ink">LeetCode</h3>
                 <span className="mono text-[0.625rem] text-muted">
