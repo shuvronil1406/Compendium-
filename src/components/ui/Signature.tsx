@@ -84,7 +84,7 @@ export function Signature({ className }: { className?: string }) {
         aria-hidden="true"
         className="type-art signature-art text-ink"
       />
-      <span className="sr-only">Shuvronil Ganguly</span>
+      <span className="sr-only">Shuvronil</span>
       <span
         data-signature-pen=""
         aria-hidden="true"

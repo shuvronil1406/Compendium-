@@ -436,7 +436,7 @@
   .signature-art {
     -webkit-mask-image: url("/type/signature.svg");
     mask-image: url("/type/signature.svg");
-    aspect-ratio: 5.75 / 1;
+    aspect-ratio: 3.54 / 1;
     width: 100%;
   }
 

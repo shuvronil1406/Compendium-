@@ -1,25 +1,17 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useMotionPreference } from "@/components/providers/AppProviders";
 
 /**
- * Reveals its children bottom-to-top once the boot intro's Welcome card has
- * finished. Falls back to immediately visible for reduced motion or when the
- * intro has already run (client navigation).
+ * Clips an element up from the bottom once the boot intro's Welcome card has
+ * finished. Returns a ref to place on the existing element, so layout is
+ * untouched. Reduced motion leaves the element visible.
  */
-export function BootReveal({
-  children,
-  className,
-  delay = 0,
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
+export function useBootReveal<T extends HTMLElement = HTMLElement>(delay = 0) {
+  const ref = useRef<T>(null);
   const { reduceMotion } = useMotionPreference();
 
   useGSAP(
@@ -55,12 +47,8 @@ export function BootReveal({
       window.addEventListener("boot:done", run);
       return () => window.removeEventListener("boot:done", run);
     },
-    { dependencies: [reduceMotion], scope: ref },
+    { dependencies: [delay, reduceMotion] },
   );
 
-  return (
-    <div ref={ref} className={className}>
-      {children}
-    </div>
-  );
+  return ref;
 }
