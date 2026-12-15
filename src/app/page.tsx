@@ -3,6 +3,7 @@ import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { Research } from "@/components/sections/Research";
 import { SelectedWork } from "@/components/sections/SelectedWork";
+import { Skills } from "@/components/sections/Skills";
 import { UnscrollExplorer } from "@/components/sections/UnscrollExplorer";
 
 export default function HomePage() {
@@ -13,6 +14,7 @@ export default function HomePage() {
       <UnscrollExplorer />
       <Research />
       <About />
+      <Skills />
       <Contact />
     </>
   );

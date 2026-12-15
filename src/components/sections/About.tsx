@@ -1,7 +1,11 @@
 import Image from "next/image";
-import { ParallaxImage, Reveal } from "@/components/motion/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { MapPin } from "lucide-react";
+import { Reveal } from "@/components/motion/Reveal";
 import { profile } from "@/data/profile";
+
+function Tape({ className }: { className?: string }) {
+  return <span aria-hidden="true" className={`tape ${className ?? ""}`} />;
+}
 
 export function About() {
   return (
@@ -11,98 +15,116 @@ export function About() {
       className="section-pad border-t border-rule"
     >
       <div className="shell">
-        <SectionHeading
-          kicker="About"
-          meta="India · Year 3"
-          id="about-title"
-          segments={[
-            { text: "How I" },
-            { text: "build.", italic: true, className: "text-moss" },
-          ]}
-          note="Third-year B.Tech CSE (AI) student in India. Full-stack first, with ML and evaluation harnesses wired underneath."
-        />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2
+            id="about-title"
+            className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-none tracking-[-0.03em]"
+          >
+            A few things <em>about me.</em>
+          </h2>
+          <p className="mono text-[0.6875rem] text-muted">India · Year 3</p>
+        </div>
 
-        <div className="mt-12 grid grid-cols-12 gap-x-4 gap-y-10 md:mt-20 md:gap-x-6">
-          <div className="col-span-12 sm:col-span-7 md:col-span-4">
-            <Reveal>
-              <figure className="max-w-[22rem]">
-                <ParallaxImage className="portrait-frame aspect-[4/5] w-full border border-rule">
+        <div className="mt-10 grid grid-cols-2 gap-4 md:mt-14 md:grid-cols-6 md:gap-5">
+          <Reveal className="col-span-2 row-span-2 md:col-span-2">
+            <figure className="relative rotate-[-2.4deg]">
+              <Tape className="-top-3 left-5 h-7 w-24 -rotate-6" />
+              <div className="paper-cut paper-shadow p-2.5">
+                <div className="relative aspect-[4/5] overflow-hidden bg-paper-deep">
                   <Image
                     src="/portrait.jpg"
                     alt="Shuvronil Ganguly, photographed at a table."
-                    width={960}
-                    height={1280}
-                    sizes="(max-width: 640px) 90vw, (max-width: 768px) 55vw, 30vw"
-                    className="portrait-image h-[106%] w-full -translate-y-[3%] object-cover object-[50%_24%]"
+                    fill
+                    sizes="(max-width: 768px) 90vw, 28vw"
+                    className="object-cover object-[50%_24%] saturate-[0.82] contrast-[1.03]"
                   />
-                </ParallaxImage>
-                <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-                  <span className="text-sm text-muted">{profile.fullName}</span>
-                  <span className="coord">India</span>
+                </div>
+                <figcaption className="mt-2 flex items-baseline justify-between font-display text-sm italic text-cream-ink/70">
+                  <span>{profile.fullName}</span>
+                  <span className="mono text-[0.6rem] not-italic">India</span>
                 </figcaption>
-              </figure>
-            </Reveal>
-          </div>
-
-          <div className="col-span-12 md:col-span-7 md:col-start-6">
-            <Reveal>
-              <div className="max-w-[58ch]">
-                {profile.bio.map((paragraph, index) => (
-                  <p
-                    key={paragraph}
-                    className={
-                      index === 0
-                        ? "text-[clamp(1.2rem,2vw,1.6rem)] leading-[1.42] tracking-[-0.015em] text-ink"
-                        : "prose-editorial mt-5"
-                    }
-                  >
-                    {paragraph}
-                  </p>
-                ))}
               </div>
-            </Reveal>
+            </figure>
+          </Reveal>
 
-            <Reveal className="mt-12 md:mt-16">
-              <div className="flex items-baseline justify-between gap-4 border-b border-rule pb-3">
-                <h3 className="text-sm font-medium text-ink">Tools I use</h3>
-                <p className="coord">Stack</p>
-              </div>
+          <Reveal
+            delay={0.04}
+            className="col-span-2 md:col-span-4"
+          >
+            <div className="paper-cut torn-b paper-shadow h-full rotate-[0.8deg] p-5 sm:p-7">
+              {profile.bio.map((paragraph, index) => (
+                <p
+                  key={paragraph}
+                  className={
+                    index === 0
+                      ? "font-display text-[clamp(1.25rem,2vw,1.7rem)] leading-[1.35] tracking-[-0.015em] text-cream-ink"
+                      : "mt-4 text-[0.95rem] leading-relaxed text-cream-ink/78"
+                  }
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </Reveal>
 
-              <dl>
-                {profile.skills.map((group) => (
-                  <div
-                    key={group.label}
-                    className="grid grid-cols-12 gap-x-4 gap-y-2 border-b border-rule py-5 md:gap-x-6"
-                  >
-                    <dt className="col-span-12 font-display text-[1.35rem] leading-tight tracking-[-0.02em] md:col-span-4">
-                      {group.label}
-                    </dt>
-                    <dd className="col-span-12 md:col-span-8">
-                      <ul className="flex flex-wrap gap-x-2.5 gap-y-1.5 text-sm text-muted">
-                        {group.items.map((item, index) => (
-                          <li key={item}>
-                            {item}
-                            {index < group.items.length - 1 ? (
-                              <span
-                                aria-hidden="true"
-                                className="ml-2.5 text-contour"
-                              >
-                                /
-                              </span>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <p className="mt-5 text-sm text-muted">
-                {profile.education}. Based in {profile.location}.
+          <Reveal delay={0.06} className="col-span-2 md:col-span-2">
+            <div className="paper-cut paper-shadow h-full rotate-[-1.2deg] p-5">
+              <MapPin
+                aria-hidden="true"
+                className="size-5 text-[color:#A62F1C]"
+                strokeWidth={1.6}
+              />
+              <p className="mt-3 font-display text-2xl leading-tight text-cream-ink">
+                Based in India
               </p>
-            </Reveal>
-          </div>
+              <p className="mono mt-2 text-[0.6875rem] leading-relaxed text-cream-ink/60">
+                {profile.coordinates}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-cream-ink/70">
+                Third-year B.Tech, Computer Science &amp; Engineering (AI).
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="col-span-2 md:col-span-2">
+            <div className="paper-cut-dark paper-shadow h-full rotate-[1.4deg] p-5">
+              <p className="font-display text-xl italic text-marigold">
+                Currently
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                {profile.currently.text}
+              </p>
+              <p className="mt-4 border-t border-rule pt-3 text-xs leading-relaxed text-muted">
+                Learning in public: multi-agent orchestration and LLM evaluation
+                harnesses.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1} className="col-span-2 md:col-span-3">
+            <div className="paper-cut paper-shadow h-full rotate-[-0.6deg] p-5">
+              <p className="font-display text-xl text-cream-ink">
+                Off the screen
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-cream-ink/75">
+                I shoot and edit video. Cutting footage teaches the same thing as
+                editing an interface: leave only what carries weight.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12} className="col-span-2 md:col-span-3">
+            <div className="paper-cut-dark paper-shadow h-full rotate-[0.9deg] p-5">
+              <p className="font-display text-xl text-ink">What I reach for</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                TypeScript and React on the surface, Python and scikit-learn
+                underneath, and a terminal open somewhere in between.
+              </p>
+              <p className="mono mt-4 text-[0.625rem] text-muted">
+                Full-stack first. Models second. Both shipped.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

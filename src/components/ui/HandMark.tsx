@@ -52,3 +52,51 @@ export function ContourDoodle({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** Loose hand-drawn arrow that points down-right toward the next section. */
+export function HandArrow({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 120 90"
+      className={cn("h-20 w-24 text-muted", className)}
+    >
+      <path
+        d="M8 8 C30 12, 52 26, 62 46 C70 62, 84 70, 104 72"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M92 60 C98 66, 103 70, 106 73 C100 76, 94 80, 89 84"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** Hand-drawn circle scribble for circling a word or a stamp. */
+export function CircleScribble({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 200 90"
+      preserveAspectRatio="none"
+      className={cn("pointer-events-none absolute inset-0 h-full w-full text-signal", className)}
+    >
+      <path
+        d="M104 10 C54 4, 12 24, 10 46 C8 70, 58 84, 108 80 C158 76, 194 58, 188 36 C182 14, 140 4, 94 8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        opacity="0.72"
+      />
+    </svg>
+  );
+}

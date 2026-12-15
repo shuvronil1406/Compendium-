@@ -42,13 +42,12 @@ export function UnscrollExplorer() {
         <Reveal>
           <div className="grid grid-cols-12 items-start gap-x-4 gap-y-8 md:gap-x-6">
             <div className="col-span-12 md:col-span-4">
-              <p className="section-kicker">Unscroll · taste space</p>
               <h3
                 id="unscroll-title"
-                className="display-md mt-3 max-w-[14ch]"
+                className="max-w-[14ch] font-display text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.02] tracking-[-0.03em]"
               >
                 Movies clustered by{" "}
-                <span className="display-italic text-moss">overlap</span>.
+                <span className="display-italic text-teal">overlap</span>.
               </h3>
               <p className="mt-4 max-w-[38ch] text-[0.95rem] leading-relaxed text-ink-soft">
                 Hover a node to pull its nearest taste neighbours closer.
