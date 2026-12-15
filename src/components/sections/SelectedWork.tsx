@@ -166,7 +166,7 @@ export function SelectedWork() {
                   <span className="mono text-[0.6875rem] text-cream-ink/70">
                     {project.index} / {project.category}
                   </span>
-                  <span className="mono text-[0.6875rem] text-cream-ink/55">
+                  <span className="mono text-[0.6875rem] text-cream-ink/70">
                     {project.status}
                   </span>
                 </div>
@@ -181,11 +181,11 @@ export function SelectedWork() {
 
                 <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-cream-ink/25 pt-3 text-[0.78rem]">
                   <div>
-                    <dt className="text-cream-ink/55">Role</dt>
+                    <dt className="text-cream-ink/70">Role</dt>
                     <dd className="mt-0.5 text-cream-ink/85">{project.role}</dd>
                   </div>
                   <div>
-                    <dt className="text-cream-ink/55">Stack</dt>
+                    <dt className="text-cream-ink/70">Stack</dt>
                     <dd className="mt-0.5 text-cream-ink/85">
                       {project.stack.slice(0, 4).join(" · ")}
                     </dd>

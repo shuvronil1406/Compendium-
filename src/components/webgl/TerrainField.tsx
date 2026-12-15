@@ -57,7 +57,7 @@ export function TerrainField({
         />
       ) : (
         <div className="absolute inset-0">
-          <TerrainFallback />
+          <TerrainFallback pins={pins} selectedId={selectedId} />
         </div>
       )}
     </div>

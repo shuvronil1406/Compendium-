@@ -30,7 +30,7 @@ export function Research() {
                   One task set, four constraint levels. The question is whether
                   behaviour moves with the target age or just the trajectory.
                 </p>
-                <p className="mt-5 font-display text-[0.95rem] italic leading-snug text-ink/55">
+                <p className="mt-5 font-display text-[0.95rem] italic leading-snug text-ink/70">
                   Numbers below are from the frozen runs. Prose examples are
                   marked placeholder because the harness logs JSON actions.
                 </p>
@@ -65,7 +65,7 @@ export function Research() {
                 <dl className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 border-y border-ink/20 py-4 sm:grid-cols-4">
                   {entry.facts.map((fact) => (
                     <div key={fact.label}>
-                      <dt className="text-[0.7rem] font-medium text-ink/50">
+                      <dt className="text-[0.7rem] font-medium text-ink/70">
                         {fact.label}
                       </dt>
                       <dd className="mt-0.5 text-[0.82rem] leading-snug text-ink/80">

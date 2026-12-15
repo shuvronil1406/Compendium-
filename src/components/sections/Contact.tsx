@@ -52,7 +52,7 @@ export function Contact() {
               <div className="relative rotate-[1.6deg]">
                 <span
                   aria-hidden="true"
-                  className="tape -top-3 left-8 h-7 w-24 -rotate-4"
+                  className="tape -top-3 left-8 h-7 w-24 -rotate-[4deg]"
                 />
                 <div className="paper-cut torn-a p-5">
                   <p className="font-display text-xl italic text-[color:#A62F1C]">
@@ -73,7 +73,7 @@ export function Contact() {
                             <span className="text-sm font-medium text-cream-ink">
                               {link.label}
                             </span>
-                            <span className="flex items-center gap-2 text-[0.7rem] text-cream-ink/55">
+                            <span className="flex items-center gap-2 text-[0.7rem] text-cream-ink/70">
                               {link.handle}
                               <ArrowUpRight
                                 aria-hidden="true"
@@ -84,6 +84,21 @@ export function Contact() {
                           </a>
                         </li>
                       ))}
+                    {/* TODO(resume): public/resume.pdf is not in the repo yet. */}
+                    <li className="border-b border-cream-ink/20">
+                      <a
+                        href={social.resume.href}
+                        download
+                        className="group flex min-h-12 items-center justify-between gap-3 py-2.5"
+                      >
+                        <span className="text-sm font-medium text-cream-ink">
+                          Résumé
+                        </span>
+                        <span className="text-[0.7rem] text-cream-ink/70">
+                          PDF ↓
+                        </span>
+                      </a>
+                    </li>
                     {/* TODO(leetcode): username + profile URL not supplied yet. */}
                     {social.leetcode.href ? (
                       <li className="border-b border-cream-ink/20">
@@ -97,7 +112,7 @@ export function Contact() {
                           <span className="text-sm font-medium text-cream-ink">
                             LeetCode
                           </span>
-                          <span className="flex items-center gap-2 text-[0.7rem] text-cream-ink/55">
+                          <span className="flex items-center gap-2 text-[0.7rem] text-cream-ink/70">
                             {social.leetcode.handle}
                             <ArrowUpRight
                               aria-hidden="true"
@@ -109,7 +124,7 @@ export function Contact() {
                       </li>
                     ) : null}
                   </ul>
-                  <p className="mt-4 text-xs leading-relaxed text-cream-ink/60">
+                  <p className="mt-4 text-xs leading-relaxed text-cream-ink/70">
                     Best reached by email. I read everything, even the weird ones.
                   </p>
                 </div>

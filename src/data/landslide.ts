@@ -106,3 +106,10 @@ export function riskColor(risk: number): string {
   if (risk >= 0.4) return "#E9B23A";
   return "#5FB0A8";
 }
+
+/** Theme-aware colour for HTML surfaces. */
+export function riskCssColor(risk: number): string {
+  if (risk >= 0.66) return "var(--signal)";
+  if (risk >= 0.4) return "var(--marigold)";
+  return "var(--teal)";
+}

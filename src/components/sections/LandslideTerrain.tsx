@@ -6,7 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TerrainField } from "@/components/webgl/TerrainField";
 import {
   NER_CITIES,
-  riskColor,
+  riskCssColor,
   riskFor,
   riskLabel,
 } from "@/data/landslide";
@@ -53,7 +53,7 @@ export function LandslideTerrain() {
                 pin.
               </p>
             </div>
-            <span className="stamp px-3 py-2">
+            <span aria-hidden="true" className="stamp px-3 py-2">
               <span className="text-[0.6rem]">North-East</span>
               <span className="text-[0.75rem]">India</span>
             </span>
@@ -120,7 +120,7 @@ export function LandslideTerrain() {
               <p className="font-display text-xl italic text-[color:#A62F1C]">
                 {selectedCity.name}
               </p>
-              <p className="mono text-[0.625rem] text-cream-ink/55">
+              <p className="mono text-[0.625rem] text-cream-ink/70">
                 {selectedCity.state} · {selectedCity.lat.toFixed(2)}°N{" "}
                 {selectedCity.lon.toFixed(2)}°E
               </p>
@@ -128,11 +128,11 @@ export function LandslideTerrain() {
               <div className="mt-4 flex items-end gap-2">
                 <span
                   className="mono text-4xl leading-none"
-                  style={{ color: riskColor(selectedRisk) }}
+                  style={{ color: riskCssColor(selectedRisk) }}
                 >
                   {Math.round(selectedRisk * 100)}
                 </span>
-                <span className="mb-0.5 text-[0.7rem] text-cream-ink/60">
+                <span className="mb-0.5 text-[0.7rem] text-cream-ink/70">
                   risk index · {riskLabel(selectedRisk)}
                 </span>
               </div>
@@ -141,7 +141,7 @@ export function LandslideTerrain() {
                 {selectedCity.reason}
               </p>
 
-              <p className="mt-4 border-t border-cream-ink/20 pt-3 text-[0.65rem] leading-relaxed text-cream-ink/55">
+              <p className="mt-4 border-t border-cream-ink/20 pt-3 text-[0.65rem] leading-relaxed text-cream-ink/70">
                 Illustrative values, not the risk agent&apos;s output. The
                 rainfall dataset and model scores are not committed in this
                 repo.
@@ -170,7 +170,7 @@ export function LandslideTerrain() {
                       <span
                         aria-hidden="true"
                         className="size-2 shrink-0 rounded-full"
-                        style={{ background: riskColor(pin.risk) }}
+                        style={{ background: riskCssColor(pin.risk) }}
                       />
                       <span className="min-w-0">
                         <span className="block truncate text-xs font-medium text-ink">

@@ -50,7 +50,7 @@ export async function Activity() {
             <article className="paper-cut paper-shadow h-full rotate-[-0.5deg] p-5 sm:p-6">
               <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-cream-ink/20 pb-3">
                 <h3 className="font-display text-2xl text-cream-ink">GitHub</h3>
-                <span className="mono text-[0.625rem] text-cream-ink/55">
+                <span className="mono text-[0.625rem] text-cream-ink/70">
                   @{github.login} · {github.source}
                 </span>
               </header>
@@ -61,25 +61,25 @@ export async function Activity() {
 
               <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-cream-ink/20 pt-3">
                 <div>
-                  <dt className="text-[0.625rem] text-cream-ink/55">Total</dt>
+                  <dt className="text-[0.625rem] text-cream-ink/70">Total</dt>
                   <dd className="mono mt-0.5 text-lg text-cream-ink">
                     {github.total}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[0.625rem] text-cream-ink/55">Streak</dt>
+                  <dt className="text-[0.625rem] text-cream-ink/70">Streak</dt>
                   <dd className="mono mt-0.5 text-lg text-cream-ink">
                     {githubStreaks.current}d
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[0.625rem] text-cream-ink/55">Longest</dt>
+                  <dt className="text-[0.625rem] text-cream-ink/70">Longest</dt>
                   <dd className="mono mt-0.5 text-lg text-cream-ink">
                     {githubStreaks.longest}d
                   </dd>
                 </div>
               </dl>
-              <p className="mt-3 text-[0.625rem] text-cream-ink/50">
+              <p className="mt-3 text-[0.625rem] text-cream-ink/70">
                 Last updated {formatUpdated(github.lastUpdated)}.
               </p>
             </article>

@@ -64,7 +64,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--moss);
+    outline: 2px solid var(--signal);
     outline-offset: 3px;
   }
 
@@ -418,26 +418,26 @@
   .signature-art {
     -webkit-mask-image: url("/type/signature.svg");
     mask-image: url("/type/signature.svg");
-    aspect-ratio: 3.6 / 1;
+    aspect-ratio: 3.54 / 1;
     width: 100%;
   }
 
   .word-art-work {
     -webkit-mask-image: url("/type/word-work.svg");
     mask-image: url("/type/word-work.svg");
-    aspect-ratio: 2.6 / 1;
+    aspect-ratio: 3.81 / 1;
   }
 
   .word-art-contact {
     -webkit-mask-image: url("/type/word-contact.svg");
     mask-image: url("/type/word-contact.svg");
-    aspect-ratio: 4.5 / 1;
+    aspect-ratio: 4.68 / 1;
   }
 
   .word-art-research {
     -webkit-mask-image: url("/type/word-research.svg");
     mask-image: url("/type/word-research.svg");
-    aspect-ratio: 4.2 / 1;
+    aspect-ratio: 5.56 / 1;
   }
 
   .notebook {

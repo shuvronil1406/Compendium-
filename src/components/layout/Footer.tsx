@@ -107,9 +107,10 @@ export function Footer() {
               the source repositories.
             </p>
             <p className="col-span-12 text-sm leading-relaxed text-muted md:col-span-4 md:col-start-9">
-              Paper <span className="coord text-ink">#ECE6D6</span>, forest ink{" "}
-              <span className="coord text-ink">#14241F</span>, moss{" "}
-              <span className="coord text-moss">#3F5B3A</span>.
+              Ink <span className="coord text-ink">#0E1210</span>, paper{" "}
+              <span className="coord text-ink">#EDE6D6</span>, signal{" "}
+              <span className="coord text-signal">#E8503A</span>, marigold{" "}
+              <span className="coord text-marigold">#E9B23A</span>.
             </p>
           </div>
         </details>

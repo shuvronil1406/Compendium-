@@ -1,93 +1,90 @@
-export function TerrainFallback() {
-  const ridges = [
-    "M-20 140 C80 96, 150 64, 240 108 C320 148, 390 78, 520 118",
-    "M-20 182 C85 132, 165 92, 248 142 C330 186, 405 112, 520 156",
-    "M-20 226 C92 172, 178 134, 254 178 C334 224, 412 150, 520 198",
-    "M-20 272 C100 216, 186 178, 260 222 C338 264, 418 192, 520 242",
-    "M-20 318 C108 260, 194 224, 266 266 C342 306, 424 236, 520 286",
-    "M-20 364 C116 306, 202 272, 274 312 C348 348, 430 284, 520 332",
-    "M-20 410 C124 352, 212 322, 282 358 C354 390, 438 334, 520 380",
-  ];
+import heightmap from "@/data/nerHeightmap.json";
+import { riskColor } from "@/data/landslide";
+import type { TerrainPin } from "@/components/webgl/TerrainScene";
 
-  const signalSlopes = [
-    "M148 104 C182 88, 216 104, 242 132",
-    "M158 148 C192 130, 224 148, 248 174",
-    "M358 118 C392 98, 430 108, 464 134",
-  ];
+const W = heightmap.width;
+const H = heightmap.height;
+const DATA = heightmap.data as number[];
+const BOUNDS = heightmap.bounds;
 
-  const raindrops = [
-    [94, 46],
-    [142, 32],
-    [198, 56],
-    [264, 38],
-    [328, 54],
-    [388, 34],
-    [436, 62],
-    [118, 86],
-    [224, 92],
-    [352, 82],
-    [412, 98],
-  ];
+const BANDS = [0.12, 0.26, 0.4, 0.54, 0.68, 0.82];
 
+/** Blocky filled contour bands from the committed heightmap. */
+function bands() {
+  const rects: { x: number; y: number; w: number; band: number }[] = [];
+  BANDS.forEach((threshold, band) => {
+    for (let y = 0; y < H; y += 1) {
+      let runStart = -1;
+      for (let x = 0; x <= W; x += 1) {
+        const above = x < W && DATA[y * W + x] > threshold;
+        if (above && runStart < 0) runStart = x;
+        if (!above && runStart >= 0) {
+          rects.push({ x: runStart, y, w: x - runStart, band });
+          runStart = -1;
+        }
+      }
+    }
+  });
+  return rects;
+}
+
+const BAND_RECTS = bands();
+
+function project(lat: number, lon: number) {
+  const x = ((lon - BOUNDS.west) / (BOUNDS.east - BOUNDS.west)) * W;
+  const y = ((BOUNDS.north - lat) / (BOUNDS.north - BOUNDS.south)) * H;
+  return { x, y };
+}
+
+export function TerrainFallback({
+  pins = [],
+  selectedId,
+}: {
+  pins?: TerrainPin[];
+  selectedId?: string | null;
+}) {
   return (
     <svg
-      viewBox="0 0 500 440"
+      viewBox={`0 0 ${W} ${H}`}
       role="img"
-      aria-label="Static topographic contour map of steep hill ridges with highlighted slope-risk zones and rain lines."
+      aria-label="Static elevation bands of North-East India with city markers. Risk values are illustrative."
       className="h-full w-full"
+      preserveAspectRatio="xMidYMid slice"
     >
-      {/* Subtle valley fill */}
-      <path
-        d="M0 160 C110 92, 185 110, 250 156 C320 202, 390 120, 500 164 L500 440 L0 440 Z"
-        fill="var(--moss)"
-        opacity="0.09"
-      />
+      <rect width={W} height={H} fill="var(--paper-deep)" />
+      {BAND_RECTS.map((rect) => (
+        <rect
+          key={`${rect.band}-${rect.y}-${rect.x}`}
+          x={rect.x}
+          y={rect.y}
+          width={rect.w}
+          height={1}
+          fill="var(--moss)"
+          opacity={0.08 + rect.band * 0.1}
+        />
+      ))}
 
-      {/* Elevation contours */}
-      <g
-        fill="none"
-        stroke="var(--contour)"
-        strokeWidth="1.15"
-        vectorEffect="non-scaling-stroke"
-      >
-        {ridges.map((d, index) => (
-          <path
-            key={d}
-            d={d}
-            opacity={0.42 + index * 0.06}
-          />
-        ))}
-      </g>
-
-      {/* Steep high-exposure ridge segments in signal */}
-      <g
-        fill="none"
-        stroke="var(--signal)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        opacity="0.88"
-      >
-        {signalSlopes.map((d) => (
-          <path key={d} d={d} />
-        ))}
-      </g>
-
-      {/* Static rain streaks */}
-      <g
-        stroke="var(--moss)"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.45"
-      >
-        {raindrops.map(([x, y]) => (
-          <line key={`${x}-${y}`} x1={x} y1={y} x2={x - 7} y2={y + 20} />
-        ))}
-      </g>
-
-      <g fill="var(--signal)">
-        <circle cx="195" cy="112" r="3" />
-        <circle cx="408" cy="110" r="3" />
-      </g>
+      {pins.map((pin) => {
+        const { x, y } = project(pin.lat, pin.lon);
+        const color = riskColor(pin.risk);
+        const selected = pin.id === selectedId;
+        return (
+          <g key={pin.id}>
+            {selected ? (
+              <circle
+                cx={x}
+                cy={y}
+                r={3.2}
+                fill="none"
+                stroke={color}
+                strokeWidth={0.7}
+                opacity={0.8}
+              />
+            ) : null}
+            <circle cx={x} cy={y} r={selected ? 1.3 : 0.9} fill={color} />
+          </g>
+        );
+      })}
     </svg>
   );
 }

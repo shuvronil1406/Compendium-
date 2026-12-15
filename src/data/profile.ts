@@ -8,7 +8,7 @@ export const profile = {
   },
   bio: [
     "I'm Shuvronil Ganguly, a third-year B.Tech CSE (AI) student in India. I build full-stack web products with machine learning and language models inside them.",
-    "I usually start from a messy constraint — 16,894 historical landslide rows across North-East India, 4,800 movies that need to collapse into one group shortlist, or a benchmark paper whose original items are behind a clinical gate — and work until the data pipeline, backend, and interface all hold together.",
+    "I usually start from a messy constraint: 16,894 historical landslide rows across North-East India, 4,800 movies that need to collapse into one group shortlist, or a benchmark paper whose original items are behind a clinical gate. I keep going until the data pipeline, backend, and interface hold together.",
     "Outside code, I shoot and edit video. Cutting footage teaches the same thing as editing an interface: leave only what carries weight.",
   ],
   location: "India",

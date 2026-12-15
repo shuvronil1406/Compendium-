@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import heightmap from "@/data/nerHeightmap.json";
+import { riskColor } from "@/data/landslide";
 import type { WebGLTier } from "@/lib/webglCapability";
 
 const HM_W = heightmap.width;
@@ -236,6 +237,10 @@ function NorthEastTerrain({
   const rainMatRef = useRef<THREE.ShaderMaterial>(null);
   const pointerTarget = useRef(new THREE.Vector2(0.15, 0.1));
   const pointerLive = useRef(new THREE.Vector2(0.15, 0.1));
+  const rainfallRef = useRef(rainfall);
+  useEffect(() => {
+    rainfallRef.current = rainfall;
+  }, [rainfall]);
 
   const segments = tier === "high" ? 72 : 52;
   const rainCount = tier === "high" ? 900 : 520;
@@ -251,9 +256,9 @@ function NorthEastTerrain({
       uSignal: { value: new THREE.Color(colors.signal) },
       uInk: { value: new THREE.Color(colors.ink) },
       uPointer: { value: new THREE.Vector2(0.15, 0.1) },
-      uRainAccum: { value: rainfall / 100 },
+      uRainAccum: { value: 0.55 },
     }),
-    [colors, rainfall],
+    [colors],
   );
 
   const rainUniforms = useMemo(
@@ -263,9 +268,9 @@ function NorthEastTerrain({
       uWind: { value: new THREE.Vector2(0.15, 0.08) },
       uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.75) },
       uRainColor: { value: new THREE.Color(colors.moss) },
-      uOpacity: { value: 0.15 + (rainfall / 100) * 0.7 },
+      uOpacity: { value: 0.5 },
     }),
-    [colors.moss, rainfall],
+    [colors.moss],
   );
 
   useEffect(() => {
@@ -300,24 +305,24 @@ function NorthEastTerrain({
 
   useFrame((state) => {
     pointerLive.current.lerp(pointerTarget.current, 0.06);
+    const rainAmount = rainfallRef.current / 100;
 
     state.camera.position.set(pointerLive.current.x * 0.3, 3.1, 4.65);
     state.camera.lookAt(0, 0.05, 0);
 
     if (terrainMatRef.current) {
       terrainMatRef.current.uniforms.uPointer.value.copy(pointerLive.current);
-      terrainMatRef.current.uniforms.uRainAccum.value = rainfall / 100;
+      terrainMatRef.current.uniforms.uRainAccum.value = rainAmount;
     }
 
     if (rainMatRef.current) {
       rainMatRef.current.uniforms.uTime.value = state.clock.elapsedTime;
-      rainMatRef.current.uniforms.uSpeed.value = 0.2 + (rainfall / 100) * 0.9;
+      rainMatRef.current.uniforms.uSpeed.value = 0.2 + rainAmount * 0.9;
       rainMatRef.current.uniforms.uWind.value.set(
         pointerLive.current.x * 0.75,
         pointerLive.current.y * 0.35,
       );
-      rainMatRef.current.uniforms.uOpacity.value =
-        0.15 + (rainfall / 100) * 0.7;
+      rainMatRef.current.uniforms.uOpacity.value = 0.15 + rainAmount * 0.7;
     }
   });
 
@@ -347,7 +352,7 @@ function NorthEastTerrain({
         const { x, z } = project(pin.lat, pin.lon);
         const y = terrainHeight(x, z) + 0.05;
         const selected = selectedId === pin.id;
-        const color = pin.risk >= 0.66 ? "#E8503A" : pin.risk >= 0.4 ? "#E9B23A" : "#5FB0A8";
+        const color = riskColor(pin.risk);
         return (
           <group
             key={pin.id}

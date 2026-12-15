@@ -103,7 +103,7 @@ export function Hero() {
 
         <div className="mt-10 flex flex-wrap items-end justify-between gap-6 md:mt-14">
           <div className="relative inline-flex rotate-[-6deg]">
-            <span className="stamp px-3 py-2 text-center">
+            <span aria-hidden="true" className="stamp px-3 py-2 text-center">
               <span className="text-[0.6rem]">North-East</span>
               <span className="text-[0.75rem]">India</span>
             </span>

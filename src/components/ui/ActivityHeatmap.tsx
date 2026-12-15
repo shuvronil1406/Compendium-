@@ -42,6 +42,8 @@ export function ActivityHeatmap({
       while (week.length < 7) week.push(null);
       weeks.push(week);
     }
+  } else {
+    for (let i = 0; i < 52; i += 1) weeks.push(new Array(7).fill(null));
   }
 
   const max = Math.max(1, ...days.map((day) => day.count));
@@ -84,7 +86,20 @@ export function ActivityHeatmap({
         )}
         {weeks.map((column, x) =>
           column.map((day, y) => {
-            if (!day) return null;
+            if (!day) {
+              return (
+                <rect
+                  key={`empty-${x}-${y}`}
+                  x={x * (CELL + GAP)}
+                  y={y * (CELL + GAP) + 14}
+                  width={CELL}
+                  height={CELL}
+                  rx={1.5}
+                  fill="var(--moss)"
+                  opacity={0.06}
+                />
+              );
+            }
             const ratio = day.count / max;
             const fill = ratio >= 0.66 ? "var(--signal)" : "var(--moss)";
             const opacity =

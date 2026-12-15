@@ -30,8 +30,8 @@ export default async function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#ECE6D6",
-          color: "#14241F",
+          background: "#0E1210",
+          color: "#EDE6D6",
           padding: "58px 64px 46px",
           position: "relative",
         }}
@@ -44,7 +44,7 @@ export default async function OpenGraphImage() {
             fontFamily: "JetBrains Mono",
             fontSize: 13,
             letterSpacing: 1.5,
-            color: "#5B6151",
+            color: "#8C917F",
           }}
         >
           <span>Shuvronil Ganguly</span>
@@ -77,7 +77,7 @@ export default async function OpenGraphImage() {
               fontSize: 36,
               lineHeight: 1.08,
               letterSpacing: -1,
-              color: "#243831",
+              color: "#CFC9BA",
             }}
           >
             Full-stack products, powered by AI.
@@ -89,12 +89,12 @@ export default async function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "flex-end",
-            borderTop: "1px solid rgba(20,36,31,0.22)",
+            borderTop: "1px solid rgba(237,230,214,0.22)",
             paddingTop: 18,
             fontFamily: "JetBrains Mono",
             fontSize: 13,
             letterSpacing: 1.2,
-            color: "#5B6151",
+            color: "#8C917F",
           }}
         >
           <span>Full-stack engineering · ML &amp; LLM systems</span>
@@ -109,7 +109,7 @@ export default async function OpenGraphImage() {
             width: 12,
             height: 12,
             borderRadius: 999,
-            background: "#D9482B",
+            background: "#E8503A",
           }}
         />
       </div>

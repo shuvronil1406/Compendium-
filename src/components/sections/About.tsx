@@ -77,7 +77,7 @@ export function About() {
               <p className="mt-3 font-display text-2xl leading-tight text-cream-ink">
                 Based in India
               </p>
-              <p className="mono mt-2 text-[0.6875rem] leading-relaxed text-cream-ink/60">
+              <p className="mono mt-2 text-[0.6875rem] leading-relaxed text-cream-ink/70">
                 {profile.coordinates}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-cream-ink/70">

@@ -32,7 +32,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-[2px]">
+    <header className="sticky top-0 z-50 border-b border-rule bg-paper">
       <div className="shell flex h-[var(--header-height)] items-center justify-between gap-4">
         <Link
           href="/"
@@ -69,7 +69,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Magnetic strength={0.18}>
+          <Magnetic strength={0.18} className="hidden sm:inline-flex">
             <MotionToggle />
           </Magnetic>
           <Magnetic strength={0.18}>
