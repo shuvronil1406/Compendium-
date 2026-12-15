@@ -48,13 +48,21 @@ export function Hero() {
             />
             <div className="paper-cut paper-shadow p-2.5 sm:p-3">
               <div className="relative aspect-[4/5] overflow-hidden bg-paper-deep">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[url('/textures/paper-kraft.webp')] bg-cover bg-center opacity-80 mix-blend-luminosity"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[url('/textures/paper-stain.webp')] bg-cover bg-center opacity-30 mix-blend-multiply"
+                />
                 <Image
-                  src="/proff-image.jpg"
+                  src="/trans-image.webp"
                   alt="Portrait of Shuvronil Ganguly."
                   fill
                   priority
                   sizes="(max-width: 768px) 55vw, 26vw"
-                  className="object-cover object-[50%_38%] saturate-[0.82] contrast-[1.03]"
+                  className="relative z-10 object-contain object-bottom"
                 />
               </div>
               <figcaption className="mt-2 flex items-baseline justify-between gap-2 font-display text-[0.8rem] italic text-cream-ink/75">
