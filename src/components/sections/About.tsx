@@ -32,11 +32,11 @@ export function About() {
               <div className="paper-cut paper-shadow p-2.5">
                 <div className="relative aspect-[4/5] overflow-hidden bg-paper-deep">
                   <Image
-                    src="/portrait.jpg"
-                    alt="Shuvronil Ganguly, photographed at a table."
+                    src="/proff-image.jpg"
+                    alt="Portrait of Shuvronil Ganguly."
                     fill
                     sizes="(max-width: 768px) 90vw, 28vw"
-                    className="object-cover object-[50%_24%] saturate-[0.82] contrast-[1.03]"
+                    className="object-cover object-[50%_38%] saturate-[0.82] contrast-[1.03]"
                   />
                 </div>
                 <figcaption className="mt-2 flex items-baseline justify-between font-display text-sm italic text-cream-ink/70">

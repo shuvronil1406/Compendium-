@@ -76,7 +76,7 @@ function snapshotGithub(): GithubActivity {
     login: snapshot.github.login,
     total: snapshot.github.total,
     days: snapshot.github.days as ActivityDay[],
-    lastUpdated: snapshot.lastUpdated,
+    lastUpdated: snapshot.github.lastUpdated ?? null,
     source: "snapshot",
   };
 }
@@ -89,7 +89,7 @@ function snapshotLeetcode(): LeetcodeActivity {
     streak: snapshot.leetcode.streak,
     activeDays: snapshot.leetcode.activeDays,
     days: snapshot.leetcode.days as ActivityDay[],
-    lastUpdated: snapshot.lastUpdated,
+    lastUpdated: snapshot.leetcode.lastUpdated ?? null,
     source: "snapshot",
   };
 }

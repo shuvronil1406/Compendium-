@@ -1,6 +1,4 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 
 export const runtime = "nodejs";
 export const alt =
@@ -8,18 +6,8 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-function toArrayBuffer(buffer: Buffer): ArrayBuffer {
-  return buffer.buffer.slice(
-    buffer.byteOffset,
-    buffer.byteOffset + buffer.byteLength,
-  ) as ArrayBuffer;
-}
 
 export default async function OpenGraphImage() {
-  const [fraunces, jetbrains] = await Promise.all([
-    readFile(join(process.cwd(), "src/assets/fonts/og/Fraunces.ttf")),
-    readFile(join(process.cwd(), "src/assets/fonts/og/JetBrainsMono.ttf")),
-  ]);
 
   return new ImageResponse(
     (
@@ -41,7 +29,7 @@ export default async function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            fontFamily: "JetBrains Mono",
+            fontFamily: "monospace",
             fontSize: 13,
             letterSpacing: 1.5,
             color: "#8C917F",
@@ -60,7 +48,7 @@ export default async function OpenGraphImage() {
         >
           <div
             style={{
-              fontFamily: "Fraunces",
+              fontFamily: "serif",
               fontSize: 172,
               lineHeight: 0.84,
               letterSpacing: -8,
@@ -73,7 +61,7 @@ export default async function OpenGraphImage() {
             style={{
               display: "flex",
               marginTop: 28,
-              fontFamily: "Fraunces",
+              fontFamily: "serif",
               fontSize: 36,
               lineHeight: 1.08,
               letterSpacing: -1,
@@ -91,7 +79,7 @@ export default async function OpenGraphImage() {
             alignItems: "flex-end",
             borderTop: "1px solid rgba(237,230,214,0.22)",
             paddingTop: 18,
-            fontFamily: "JetBrains Mono",
+            fontFamily: "monospace",
             fontSize: 13,
             letterSpacing: 1.2,
             color: "#8C917F",
@@ -114,22 +102,6 @@ export default async function OpenGraphImage() {
         />
       </div>
     ),
-    {
-      ...size,
-      fonts: [
-        {
-          name: "Fraunces",
-          data: toArrayBuffer(fraunces),
-          style: "normal",
-          weight: 500,
-        },
-        {
-          name: "JetBrains Mono",
-          data: toArrayBuffer(jetbrains),
-          style: "normal",
-          weight: 400,
-        },
-      ],
-    },
+    size,
   );
 }

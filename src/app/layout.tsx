@@ -2,13 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
+import { BootSequence } from "@/components/intro/BootSequence";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { TopographyBackground } from "@/components/motion/TopographyBackground";
 import { social } from "@/data/social";
-import { boska, martianMono, switzer } from "@/lib/fonts";
 import { siteConfig, siteUrl } from "@/lib/site";
 import { themeCss } from "@/lib/tokens";
 
@@ -96,11 +96,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${boska.variable} ${switzer.variable} ${martianMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -121,6 +117,7 @@ export default function RootLayout({
           <div aria-hidden="true" className="tabletop-plastic" />
           <TopographyBackground />
           <CustomCursor />
+          <BootSequence />
           <Header />
           <main id="main">{children}</main>
           <Footer />

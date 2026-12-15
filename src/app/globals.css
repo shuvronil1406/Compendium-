@@ -23,9 +23,9 @@
   --color-wash: var(--wash);
   --color-on-accent: var(--on-accent);
 
-  --font-display: var(--font-boska), Fraunces, Georgia, "Times New Roman", serif;
-  --font-body: var(--font-switzer), "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-martian), ui-monospace, "SFMono-Regular", monospace;
+  --font-display: serif;
+  --font-body: sans-serif;
+  --font-mono: monospace;
 
   --radius-base: var(--radius);
 }

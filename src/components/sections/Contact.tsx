@@ -99,30 +99,6 @@ export function Contact() {
                         </span>
                       </a>
                     </li>
-                    {/* TODO(leetcode): username + profile URL not supplied yet. */}
-                    {social.leetcode.href ? (
-                      <li className="border-b border-cream-ink/20">
-                        <a
-                          href={social.leetcode.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          data-cursor="Open"
-                          className="group flex min-h-12 items-center justify-between gap-3 py-2.5"
-                        >
-                          <span className="text-sm font-medium text-cream-ink">
-                            LeetCode
-                          </span>
-                          <span className="flex items-center gap-2 text-[0.7rem] text-cream-ink/70">
-                            {social.leetcode.handle}
-                            <ArrowUpRight
-                              aria-hidden="true"
-                              className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                              strokeWidth={1.5}
-                            />
-                          </span>
-                        </a>
-                      </li>
-                    ) : null}
                   </ul>
                   <p className="mt-4 text-xs leading-relaxed text-cream-ink/70">
                     Best reached by email. I read everything, even the weird ones.

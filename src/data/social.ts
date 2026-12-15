@@ -26,6 +26,12 @@ export const social = {
       external: true,
     },
     {
+      label: "LeetCode",
+      handle: "Shuvronil",
+      href: "https://leetcode.com/u/Shuvronil/",
+      external: true,
+    },
+    {
       label: "X",
       handle: "@Shuvronil_1406",
       href: "https://x.com/Shuvronil_1406",
@@ -36,11 +42,5 @@ export const social = {
     label: "Résumé",
     handle: "PDF",
     href: "/resume.pdf",
-  },
-  // TODO(leetcode): add the real username + profile URL when supplied.
-  leetcode: {
-    label: "LeetCode",
-    handle: "TODO",
-    href: "",
   },
 };
