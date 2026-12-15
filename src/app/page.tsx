@@ -1,4 +1,5 @@
 import { About } from "@/components/sections/About";
+import { Activity } from "@/components/sections/Activity";
 import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { LandslideTerrain } from "@/components/sections/LandslideTerrain";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Research />
       <About />
       <Skills />
+      <Activity />
       <Contact />
     </>
   );

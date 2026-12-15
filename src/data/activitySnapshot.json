@@ -1,0 +1,17 @@
+{
+  "lastUpdated": null,
+  "note": "Fallback snapshot. Fill by running with GITHUB_TOKEN (and LEETCODE_USERNAME) set, or update this file from a real fetch.",
+  "github": {
+    "login": "shuvronil1406",
+    "total": 0,
+    "days": []
+  },
+  "leetcode": {
+    "username": "TODO",
+    "total": 0,
+    "solved": 0,
+    "streak": 0,
+    "activeDays": 0,
+    "days": []
+  }
+}
