@@ -110,10 +110,6 @@ export function SelectedWork() {
       aria-labelledby="work-title"
       className="relative overflow-clip border-y border-rule py-16 md:py-24 lg:h-[100svh] lg:py-0"
     >
-      <span
-        aria-hidden="true"
-        className="type-art word-art-work pointer-events-none absolute -right-[18vw] top-2 w-[70vw] rotate-[6deg] text-ink/[0.055] lg:top-1/2 lg:w-[46vw] lg:-translate-y-1/2"
-      />
       <h2 id="work-title" className="sr-only">
         Work
       </h2>
