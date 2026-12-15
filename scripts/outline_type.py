@@ -30,7 +30,7 @@ FONTS = {
 
 # name -> (font key, text)
 PIECES = {
-    "signature": ("alqaisumah", "Shuvronil"),
+    "signature": ("alqaisumah", "Shuvronil Ganguly"),
     "word-work": ("hecta", "Work"),
     "word-contact": ("hecta", "Contact"),
     "word-research": ("hecta-italic", "Research"),

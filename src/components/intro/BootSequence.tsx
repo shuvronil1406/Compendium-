@@ -70,6 +70,13 @@ export function BootSequence() {
     return () => window.clearTimeout(timer);
   }, [done, reduceMotion]);
 
+  // Let the hero (and anything else) start its entrance after the intro.
+  useEffect(() => {
+    if (!done) return;
+    document.documentElement.classList.add("boot-done");
+    window.dispatchEvent(new Event("boot:done"));
+  }, [done]);
+
   const finish = useCallback(() => {
     const timeline = timelineRef.current;
     if (!timeline) {
