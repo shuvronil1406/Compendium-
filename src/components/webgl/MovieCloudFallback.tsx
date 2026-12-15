@@ -43,8 +43,8 @@ export function MovieCloudFallback() {
                 y1={a.fallbackPos[1]}
                 x2={b.fallbackPos[0]}
                 y2={b.fallbackPos[1]}
-                stroke={linked ? "var(--moss)" : "var(--rule-strong)"}
-                opacity={linked ? 0.85 : 0.35}
+                stroke={linked ? "var(--moss)" : "var(--muted)"}
+                opacity={linked ? 0.9 : 0.38}
               />
             );
           })}
@@ -70,9 +70,9 @@ export function MovieCloudFallback() {
                       ? "var(--signal)"
                       : isNeighbor
                         ? "var(--moss)"
-                        : "var(--contour)"
+                        : "var(--muted)"
                   }
-                  opacity={isNeighbor ? 1 : 0.45}
+                  opacity={isNeighbor ? 1 : 0.62}
                 />
               </g>
             );

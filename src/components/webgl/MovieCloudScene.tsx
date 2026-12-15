@@ -70,6 +70,18 @@ function MovieForceGraph({ colors }: { colors: CloudColors }) {
     () => new THREE.Color(colors.signal),
     [colors.signal],
   );
+  // Idle nodes must read against both the ink and paper backgrounds.
+  const idleColor = useMemo(
+    () =>
+      mossColor
+        .clone()
+        .lerp(new THREE.Color(colors.ink), 0.22),
+    [mossColor, colors.ink],
+  );
+  const edgeColor = useMemo(
+    () => contourColor.clone().lerp(idleColor, 0.62),
+    [contourColor, idleColor],
+  );
 
   useEffect(() => {
     lineGeoRef.current = initialEdgeGeometry;
@@ -141,7 +153,7 @@ function MovieForceGraph({ colors }: { colors: CloudColors }) {
         const highlighted =
           hoveredId !== null &&
           (edge.from === hoveredId || edge.to === hoveredId);
-        const col = highlighted ? mossColor : contourColor;
+        const col = highlighted ? mossColor : edgeColor;
         colArr[base] = col.r;
         colArr[base + 1] = col.g;
         colArr[base + 2] = col.b;
@@ -171,7 +183,7 @@ function MovieForceGraph({ colors }: { colors: CloudColors }) {
         <lineBasicMaterial
           vertexColors
           transparent
-          opacity={hoveredId !== null ? 0.62 : 0.34}
+          opacity={hoveredId !== null ? 0.78 : 0.5}
         />
       </lineSegments>
 
@@ -182,7 +194,7 @@ function MovieForceGraph({ colors }: { colors: CloudColors }) {
           ? signalColor
           : isNeighbor
             ? mossColor
-            : contourColor;
+            : idleColor;
 
         return (
           <mesh
@@ -201,13 +213,15 @@ function MovieForceGraph({ colors }: { colors: CloudColors }) {
               document.body.style.cursor = "";
             }}
           >
-            <sphereGeometry args={[0.085, 16, 16]} />
+            <sphereGeometry args={[0.095, 16, 16]} />
             <meshStandardMaterial
               color={color}
+              emissive={color}
+              emissiveIntensity={0.38}
               roughness={0.55}
               metalness={0.05}
               transparent
-              opacity={hoveredId !== null && !isHovered && !isNeighbor ? 0.38 : 1}
+              opacity={hoveredId !== null && !isHovered && !isNeighbor ? 0.45 : 1}
             />
             {isHovered && hoveredNode ? (
               <Html
