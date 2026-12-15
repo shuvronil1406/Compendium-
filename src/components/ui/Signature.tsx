@@ -27,6 +27,12 @@ export function Signature({ className }: { className?: string }) {
 
       let played = false;
 
+      const hide = () => {
+        gsap.set(art, { clipPath: "inset(0 100% 0 0)" });
+        gsap.set(swash, { strokeDashoffset: 1 });
+        if (pen) gsap.set(pen, { autoAlpha: 0 });
+      };
+
       const run = () => {
         if (played) return;
         played = true;
@@ -37,42 +43,42 @@ export function Signature({ className }: { className?: string }) {
           timeline.fromTo(
             pen,
             { left: "0%" },
-            { left: "100%", duration: 1.9, ease: "power1.inOut" },
+            { left: "100%", duration: 2.4, ease: "power1.inOut" },
             0,
           );
-          timeline.to(pen, { autoAlpha: 0, duration: 0.25 }, 1.75);
+          timeline.to(pen, { autoAlpha: 0, duration: 0.25 }, 2.2);
         }
-        timeline.fromTo(
+        timeline.to(
           art,
-          { clipPath: "inset(0 100% 0 0)" },
           {
             clipPath: "inset(0 0% 0 0)",
-            duration: 1.9,
+            duration: 2.4,
             ease: "power1.inOut",
             clearProps: "clipPath",
           },
           0,
         );
-        timeline.fromTo(
+        timeline.to(
           swash,
-          { strokeDashoffset: 1 },
           {
             strokeDashoffset: 0,
-            duration: 0.8,
+            duration: 0.9,
             ease: "power2.out",
             clearProps: "strokeDashoffset",
           },
-          1.35,
+          1.7,
         );
       };
 
-      if (document.documentElement.classList.contains("boot-done")) {
+      if (document.documentElement.classList.contains("boot-revealed")) {
+        hide();
         run();
         return;
       }
 
-      window.addEventListener("boot:done", run);
-      return () => window.removeEventListener("boot:done", run);
+      hide();
+      window.addEventListener("boot:reveal", run);
+      return () => window.removeEventListener("boot:reveal", run);
     },
     { dependencies: [reduceMotion], scope },
   );

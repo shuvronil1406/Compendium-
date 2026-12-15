@@ -66,19 +66,28 @@ export function BootSequence() {
   // If anything goes wrong, never leave the site behind a curtain.
   useEffect(() => {
     if (reduceMotion || done) return;
-    const timer = window.setTimeout(() => setDone(true), 9000);
+    const timer = window.setTimeout(() => setDone(true), 12000);
     return () => window.clearTimeout(timer);
   }, [done, reduceMotion]);
 
-  // Let the hero (and anything else) start its entrance after the intro.
+  // Let the hero (and anything else) start its entrance as the intro fades.
+  const reveal = useCallback(() => {
+    const root = document.documentElement;
+    if (root.classList.contains("boot-revealed")) return;
+    root.classList.add("boot-revealed");
+    window.dispatchEvent(new Event("boot:reveal"));
+  }, []);
+
   useEffect(() => {
     if (!done) return;
+    reveal();
     document.documentElement.classList.add("boot-done");
     window.dispatchEvent(new Event("boot:done"));
-  }, [done]);
+  }, [done, reveal]);
 
   const finish = useCallback(() => {
     const timeline = timelineRef.current;
+    reveal();
     if (!timeline) {
       setDone(true);
       return;
@@ -91,7 +100,7 @@ export function BootSequence() {
       ease: "power2.in",
       onComplete: () => setDone(true),
     });
-  }, []);
+  }, [reveal]);
 
   useGSAP(
     () => {
@@ -106,7 +115,7 @@ export function BootSequence() {
       gsap.set(welcomeRef.current, { autoAlpha: 0, y: 10, scale: 0.985 });
 
       timeline
-        // Quote card: 3.0s total (0.0s -> 3.0s)
+        // Quote card: 4.5s total (0.0s -> 4.5s)
         .to(
           quoteRef.current,
           { autoAlpha: 1, y: 0, scale: 1, duration: 0.85, ease: "power2.out" },
@@ -114,35 +123,36 @@ export function BootSequence() {
         )
         .to(
           quoteRef.current,
-          { scale: 1.015, duration: 2.15, ease: "none" },
+          { scale: 1.015, duration: 3.65, ease: "none" },
           0.85,
         )
         .to(
           quoteRef.current,
           { autoAlpha: 0, y: -6, duration: 0.7, ease: "power2.inOut" },
-          2.3,
+          3.8,
         )
-        // Welcome card: 1.5s total after a brief black beat (3.2s -> 4.7s)
+        // Welcome card: 1.5s total after a brief black beat (4.7s -> 6.2s)
         .to(
           welcomeRef.current,
           { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "power2.out" },
-          3.2,
+          4.7,
         )
         .to(
           welcomeRef.current,
           { scale: 1.015, duration: 1.0, ease: "none" },
-          3.7,
+          5.2,
         )
         .to(
           welcomeRef.current,
           { autoAlpha: 0, y: -4, duration: 0.45, ease: "power2.inOut" },
-          4.25,
+          5.75,
         )
-        // Dissolve from black into the site
+        // Start the page reveal while the black curtain dissolves.
+        .call(reveal, [], 6.15)
         .to(
           rootRef.current,
           { autoAlpha: 0, duration: 0.85, ease: "power2.inOut" },
-          4.65,
+          6.15,
         );
 
       return () => {
