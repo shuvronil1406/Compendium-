@@ -23,6 +23,9 @@ export function Signature({ className }: { className?: string }) {
       const art = scope.current.querySelector<HTMLElement>("[data-signature-art]");
       const swash = scope.current.querySelector<SVGPathElement>("[data-signature-swash]");
       const pen = scope.current.querySelector<HTMLElement>("[data-signature-pen]");
+      const tagline = scope.current.querySelector<HTMLElement>(
+        "[data-signature-tagline]",
+      );
       if (!art || !swash) return;
 
       let played = false;
@@ -31,6 +34,7 @@ export function Signature({ className }: { className?: string }) {
         gsap.set(art, { clipPath: "inset(0 100% 0 0)" });
         gsap.set(swash, { strokeDashoffset: 1 });
         if (pen) gsap.set(pen, { autoAlpha: 0 });
+        if (tagline) gsap.set(tagline, { clipPath: "inset(0 100% 0 0)" });
       };
 
       const run = () => {
@@ -68,6 +72,18 @@ export function Signature({ className }: { className?: string }) {
           },
           1.7,
         );
+        if (tagline) {
+          timeline.to(
+            tagline,
+            {
+              clipPath: "inset(0 0% 0 0)",
+              duration: 1.0,
+              ease: "power2.inOut",
+              clearProps: "clipPath",
+            },
+            1.9,
+          );
+        }
       };
 
       if (document.documentElement.classList.contains("boot-revealed")) {
@@ -85,35 +101,44 @@ export function Signature({ className }: { className?: string }) {
 
   return (
     <div ref={scope} className={cn("relative select-none", className)}>
-      <span
-        data-signature-art=""
-        aria-hidden="true"
-        className="type-art signature-art text-ink"
-      />
-      <span className="sr-only">Shuvronil</span>
-      <span
-        data-signature-pen=""
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[16%] z-10 size-2 -translate-x-1/2 rounded-full bg-signal opacity-0"
-      />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 640 54"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute -bottom-[0.12em] left-0 h-[0.16em] w-full overflow-visible text-signal"
-      >
-        <path
-          data-signature-swash=""
-          d="M6 34 C 108 16, 212 46, 318 28 C 416 12, 520 38, 634 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          pathLength={1}
-          strokeDasharray={1}
-          vectorEffect="non-scaling-stroke"
+      <div className="relative">
+        <span
+          data-signature-art=""
+          aria-hidden="true"
+          className="type-art signature-art text-ink"
         />
-      </svg>
+        <span className="sr-only">Shuvronil</span>
+        <span
+          data-signature-pen=""
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[16%] z-10 size-2 -translate-x-1/2 rounded-full bg-signal opacity-0"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 640 54"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute -bottom-[0.12em] left-0 h-[0.16em] w-full overflow-visible text-signal"
+        >
+          <path
+            data-signature-swash=""
+            d="M6 34 C 108 16, 212 46, 318 28 C 416 12, 520 38, 634 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            pathLength={1}
+            strokeDasharray={1}
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+
+      <span
+        data-signature-tagline=""
+        aria-hidden="true"
+        className="type-art signature-tagline-art mt-3 ml-auto w-[78%] text-ink/75"
+      />
+      <span className="sr-only">Building myself Brick by Brick</span>
     </div>
   );
 }

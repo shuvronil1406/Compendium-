@@ -440,6 +440,12 @@
     width: 100%;
   }
 
+  .signature-tagline-art {
+    -webkit-mask-image: url("/type/signature-tagline.svg");
+    mask-image: url("/type/signature-tagline.svg");
+    aspect-ratio: 10.14 / 1;
+  }
+
   .word-art-work {
     -webkit-mask-image: url("/type/word-work.svg");
     mask-image: url("/type/word-work.svg");
