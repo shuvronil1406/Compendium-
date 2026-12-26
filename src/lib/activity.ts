@@ -192,6 +192,11 @@ async function fetchLeetcodeActivity(): Promise<LeetcodeActivity> {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Accept: "application/json",
+        // LeetCode's WAF rejects requests with a missing or default Node user agent.
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
         Referer: `https://leetcode.com/u/${username}/`,
         Origin: "https://leetcode.com",
       },
